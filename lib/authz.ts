@@ -36,6 +36,15 @@ export async function requireReservationAccess(reservationId: string): Promise<S
   return requireTenantAccess(reservation.tenantId);
 }
 
+/** Table ids come from the client, so every one must be a live table of this tenant. */
+export async function requireTablesInTenant(tableIds: string[], tenantId: string): Promise<void> {
+  const ids = [...new Set(tableIds)];
+  const owned = await prisma.table.count({
+    where: { id: { in: ids }, isDeleted: false, floorPlan: { tenantId } },
+  });
+  if (ids.length === 0 || owned !== ids.length) throw new Error('Forbidden');
+}
+
 export async function requireFloorPlanAccess(floorPlanId: string): Promise<SessionPayload> {
   const floorPlan = await prisma.floorPlan.findUnique({
     where: { id: floorPlanId },

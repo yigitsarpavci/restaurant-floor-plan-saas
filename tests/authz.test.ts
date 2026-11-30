@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ token: undefined as string | undefined, reservation: null as unknown, floorPlan: null as unknown }));
+const state = vi.hoisted(() => ({ token: undefined as string | undefined, reservation: null as unknown, floorPlan: null as unknown, ownedTables: 0 }));
 
 vi.mock('next/headers', () => ({
   cookies: async () => ({ get: (name: string) => (name === 'session' && state.token ? { value: state.token } : undefined) }),
@@ -9,6 +9,7 @@ vi.mock('@/lib/prisma', () => ({
   default: {
     reservation: { findUnique: async () => state.reservation },
     floorPlan: { findUnique: async () => state.floorPlan },
+    table: { count: async () => state.ownedTables },
   },
 }));
 
@@ -17,6 +18,7 @@ import {
   requireFloorPlanAccess,
   requireReservationAccess,
   requireSession,
+  requireTablesInTenant,
   requireTenantAccess,
 } from '../lib/authz';
 import { signSession } from '../lib/session';
@@ -64,6 +66,14 @@ describe('authorization guards', () => {
     await expect(requireFloorPlanAccess('f1')).rejects.toThrow('Forbidden');
     state.floorPlan = { tenantId: 't1' };
     await expect(requireFloorPlanAccess('f1')).resolves.toBeTruthy();
+  });
+
+  it('rejects table ids that do not all belong to the tenant', async () => {
+    state.ownedTables = 2;
+    await expect(requireTablesInTenant(['a', 'b'], 't1')).resolves.toBeUndefined();
+    state.ownedTables = 1;
+    await expect(requireTablesInTenant(['a', 'foreign'], 't1')).rejects.toThrow('Forbidden');
+    await expect(requireTablesInTenant([], 't1')).rejects.toThrow('Forbidden');
   });
 
   it('ignores a tampered session cookie', async () => {

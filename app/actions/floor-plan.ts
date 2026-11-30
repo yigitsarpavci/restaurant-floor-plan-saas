@@ -40,6 +40,9 @@ export async function saveFloorPlanLayout(
     for (const table of tables) {
       const exists = await tx.table.findUnique({ where: { id: table.id } });
 
+      // Table ids are visible on the public booking page; never touch another floor plan's table.
+      if (exists && exists.floorPlanId !== floorPlanId) throw new Error('Forbidden');
+
       if (exists) {
         await tx.table.update({
           where: { id: table.id },

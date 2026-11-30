@@ -1,7 +1,7 @@
 # Restaurant Operations & Table Management SaaS
 
 [![CI](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-98%25%20security%20layer-brightgreen)](#testing)
+[![Coverage](https://img.shields.io/badge/coverage-98%25%20lines%20(lib)-brightgreen)](#testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A multi-tenant restaurant app: each restaurant designs its floor plan on a drag-and-drop canvas, guests request tables on a public booking page, and hosts run the evening from a live view with a pending-request queue, walk-ins, merged tables and no-show alerts. Next.js 16 server actions, Prisma and PostgreSQL.
@@ -150,12 +150,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Testing
 
 ```bash
-npm test               # Vitest unit tests (21)
+npm test               # Vitest unit tests (22)
 npm run test:coverage  # with a coverage gate on lib/ (98%; CI fails below 80%)
 npm run build && npm run test:e2e   # Playwright, needs a seeded database
 ```
 
-- **Unit (Vitest, 21 tests):** bcrypt hashing and the legacy-hash upgrade, the admin password check, session signing and tamper detection, the tenant / reservation / floor-plan authorization guards, and Zod booking validation.
+- **Unit (Vitest, 22 tests):** bcrypt hashing and the legacy-hash upgrade, the admin password check, session signing and tamper detection, the tenant / reservation / floor-plan authorization guards (including the check that client-supplied table ids belong to the tenant), and Zod booking validation.
 - **End-to-end (Playwright, 2 tests):** a guest books a table on `/booking/demo` and the owner, after signing in, sees the request in the live-ops queue; `/liveops` redirects without a session and a wrong password shows a clear error.
 
 CI runs the unit tests with the coverage gate, a production build, the Playwright suite against a PostgreSQL service with seeded data, and a Docker image build on every push. CodeQL and Dependabot run on the repository.

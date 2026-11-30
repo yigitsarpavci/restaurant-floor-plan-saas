@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma';
 import { bookingSchema, BookingFormData } from '@/lib/validations/booking';
 import { ReservationStatus } from '@prisma/client';
 import { revalidatePath } from 'next/cache';
+import { requireTablesInTenant } from '@/lib/authz';
 
 export async function submitReservation(data: BookingFormData) {
   // Validate data with Zod
@@ -14,6 +15,8 @@ export async function submitReservation(data: BookingFormData) {
   }
 
   const { customerName, phoneNumber, email, date, time, endTime: providedEndTime, tableIds, tenantId } = parsedData.data;
+
+  await requireTablesInTenant(tableIds, tenantId);
 
   const startTime = new Date(`${date}T${time}:00`);
   

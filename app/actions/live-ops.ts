@@ -3,7 +3,7 @@
 import prisma from '@/lib/prisma';
 import { ReservationStatus } from '@prisma/client';
 import { revalidatePath } from 'next/cache';
-import { requireReservationAccess, requireTenantAccess } from '@/lib/authz';
+import { requireReservationAccess, requireTablesInTenant, requireTenantAccess } from '@/lib/authz';
 
 export async function approveReservation(reservationId: string) {
   await requireReservationAccess(reservationId);
@@ -27,6 +27,7 @@ export async function rejectReservation(reservationId: string) {
 
 export async function createWalkIn(tenantId: string, tableIds: string[]) {
   await requireTenantAccess(tenantId);
+  await requireTablesInTenant(tableIds, tenantId);
   // Walk-ins occupy the tables immediately.
   const startTime = new Date();
   const endTime = new Date(startTime.getTime() + 2 * 60 * 60 * 1000); // Default 2 hr block
