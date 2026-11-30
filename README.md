@@ -3,7 +3,6 @@
 [![CI](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-98%25%20lines%20(lib)-brightgreen)](#testing)
 [![Security: CodeQL](https://img.shields.io/badge/security-CodeQL%20%7C%20Dependabot-success?logo=github)](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/security)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A multi-tenant restaurant app: each restaurant designs its floor plan on a drag-and-drop canvas, guests request tables on a public booking page, and hosts run the evening from a live view with a pending-request queue, walk-ins, merged tables and no-show alerts. Next.js 16 server actions, Prisma and PostgreSQL.
 
@@ -79,10 +78,10 @@ stateDiagram-v2
 ## Design Decisions & Trade-offs
 
 - **Server actions instead of a REST API.** Every mutation is a typed server action with its own authorization check, so there is no separate API to secure or version. The cost is that only this Next.js app can be a client.
-- **Tenant isolation in application code.** Rows carry a `tenantId` and the guards in `lib/authz.ts` enforce ownership on every action. This is simple and fully unit-tested, but a forgotten guard would leak data; PostgreSQL row-level security would be a second line of defence.
+- **Tenant isolation in application code.** Rows carry a `tenantId` and the guards in `lib/authz.ts` enforce ownership on every action. This is simple and fully unit-tested, but a forgotten guard would leak data; PostgreSQL row-level security would be a second line of defense.
 - **Signed cookie sessions.** The role and tenant come from a `jose`-signed, HTTP-only cookie, never from a client-editable value, and need no session store.
 - **Errors as values for login.** Production builds redact messages thrown from server actions, so `login` returns its error instead of throwing; the end-to-end test caught the generic message users were seeing before.
-- **Accessible floor plan.** Bookable tables are keyboard-operable buttons labelled with name, capacity and availability, which also gives the end-to-end tests a stable target.
+- **Accessible floor plan.** Bookable tables are keyboard-operable buttons labeled with name, capacity and availability, which also gives the end-to-end tests a stable target.
 
 ## Known Limitations
 
