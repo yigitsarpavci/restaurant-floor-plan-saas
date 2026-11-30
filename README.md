@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-98%25%20lines%20(lib)-brightgreen)](#testing)
+[![Security: CodeQL](https://img.shields.io/badge/security-CodeQL%20%7C%20Dependabot-success?logo=github)](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/security)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A multi-tenant restaurant app: each restaurant designs its floor plan on a drag-and-drop canvas, guests request tables on a public booking page, and hosts run the evening from a live view with a pending-request queue, walk-ins, merged tables and no-show alerts. Next.js 16 server actions, Prisma and PostgreSQL.
