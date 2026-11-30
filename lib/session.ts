@@ -40,3 +40,16 @@ export async function verifySession(token: string | undefined): Promise<SessionP
     return null;
   }
 }
+
+/**
+ * Determines whether the session cookie should have the Secure flag.
+ * Defaults to secure in production; can be explicitly opted out via
+ * SESSION_COOKIE_SECURE=false (e.g. running production locally under Docker on Safari).
+ */
+export function isSecureCookie(): boolean {
+  const optOut = process.env.SESSION_COOKIE_SECURE;
+  if (optOut !== undefined) {
+    return optOut !== 'false';
+  }
+  return process.env.NODE_ENV === 'production';
+}

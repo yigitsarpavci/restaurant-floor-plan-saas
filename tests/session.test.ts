@@ -1,11 +1,24 @@
 import { SignJWT } from 'jose';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { signSession, verifySession } from '../lib/session';
+import { isSecureCookie, signSession, verifySession } from '../lib/session';
 
 beforeEach(() => vi.stubEnv('SESSION_SECRET', 'test-secret'));
 afterEach(() => vi.unstubAllEnvs());
 
 describe('session cookie', () => {
+  it('defaults to secure in production and honors explicit opt-out', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    delete process.env.SESSION_COOKIE_SECURE;
+    expect(isSecureCookie()).toBe(true);
+
+    vi.stubEnv('SESSION_COOKIE_SECURE', 'false');
+    expect(isSecureCookie()).toBe(false);
+
+    vi.stubEnv('NODE_ENV', 'development');
+    delete process.env.SESSION_COOKIE_SECURE;
+    expect(isSecureCookie()).toBe(false);
+  });
+
   it('round-trips an owner session', async () => {
     const token = await signSession({ role: 'owner', tenantId: 't1' });
     expect(await verifySession(token)).toEqual({ role: 'owner', tenantId: 't1' });

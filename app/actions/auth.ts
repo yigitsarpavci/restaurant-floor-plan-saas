@@ -10,14 +10,14 @@ import {
   verifyAdminPassword,
   verifyPassword,
 } from '@/lib/password';
-import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, SessionPayload, signSession } from '@/lib/session';
+import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, SessionPayload, isSecureCookie, signSession } from '@/lib/session';
 
 async function startSession(payload: SessionPayload) {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, await signSession(payload), {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isSecureCookie(),
     path: '/',
     maxAge: SESSION_MAX_AGE_SECONDS,
   });

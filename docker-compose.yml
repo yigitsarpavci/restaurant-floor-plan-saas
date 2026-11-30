@@ -26,6 +26,8 @@ services:
       # Replace both before exposing the app anywhere (see .env.example).
       SESSION_SECRET: change-me-in-real-deployments
       ADMIN_PASSWORD: change-me-too
+      # Safari drops Secure cookies on http://localhost; opt out for local Docker testing.
+      SESSION_COOKIE_SECURE: "false"
     ports:
       - "3000:3000"
     # Applies the schema, then starts the production server.
