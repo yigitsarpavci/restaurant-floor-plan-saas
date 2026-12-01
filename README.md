@@ -83,15 +83,6 @@ stateDiagram-v2
 - **Errors as values for login.** Production builds redact messages thrown from server actions, so `login` returns its error instead of throwing; the end-to-end test caught the generic message users were seeing before.
 - **Accessible floor plan.** Bookable tables are keyboard-operable buttons labeled with name, capacity and availability, which also gives the end-to-end tests a stable target.
 
-## Known Limitations
-
-- **Availability is coarse.** A table is "booked" for a requested time if any reservation that day starts at or before it, and an untimed booking runs to the end of the day; `TIMED` end times are not yet used when checking availability.
-- **No push updates.** The live view refreshes after actions and navigation; a second host's changes appear on the next refresh (SSE or WebSockets would fix this).
-- **Times use the server's time zone,** so a restaurant in another zone than the server would see shifted slots.
-- **No email or SMS** confirmations; the guest only sees the on-screen confirmation.
-
----
-
 ## Installation and Setup
 
 ### 1. Clone the repository
@@ -155,7 +146,7 @@ npm run test:coverage  # with a coverage gate on lib/ (98%; CI fails below 80%)
 npm run build && npm run test:e2e   # Playwright, needs a seeded database
 ```
 
-- **Unit (Vitest, 22 tests):** bcrypt hashing and the legacy-hash upgrade, the admin password check, session signing and tamper detection, the tenant / reservation / floor-plan authorization guards (including the check that client-supplied table ids belong to the tenant), and Zod booking validation.
+- **Unit (Vitest, 23 tests):** bcrypt hashing and the legacy-hash upgrade, the admin password check, session signing and tamper detection, the tenant / reservation / floor-plan authorization guards (including the check that client-supplied table ids belong to the tenant), and Zod booking validation.
 - **End-to-end (Playwright, 2 tests):** a guest books a table on `/booking/demo` and the owner, after signing in, sees the request in the live-ops queue; `/liveops` redirects without a session and a wrong password shows a clear error.
 
 CI runs the unit tests with the coverage gate, a production build, the Playwright suite against a PostgreSQL service with seeded data, and a Docker image build on every push. CodeQL and Dependabot run on the repository.
