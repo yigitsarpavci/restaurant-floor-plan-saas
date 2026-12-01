@@ -102,6 +102,8 @@ Copy `.env.example` to `.env` and fill it in:
 DATABASE_URL="postgresql://user:password@localhost:5432/seated"
 SESSION_SECRET=""   # required in production (openssl rand -base64 32)
 ADMIN_PASSWORD=""   # required in production; defaults to "admin" in development only
+# SEED_DEMO_PASSWORD=""     # optional: password of the seeded demo owner
+# SESSION_COOKIE_SECURE=""  # optional: "false" only for local HTTP (e.g. Safari on localhost)
 ```
 
 Then, push the database schema (and optionally seed a `demo` restaurant with 8 tables and sample reservations, owner password `demo1234`; the seed is idempotent):
