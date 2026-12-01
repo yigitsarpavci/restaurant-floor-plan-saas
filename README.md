@@ -143,7 +143,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Testing
 
 ```bash
-npm test               # Vitest unit tests (22)
+npm test               # Vitest unit tests (23)
 npm run test:coverage  # with a coverage gate on lib/ (98%; CI fails below 80%)
 npm run build && npm run test:e2e   # Playwright, needs a seeded database
 ```
