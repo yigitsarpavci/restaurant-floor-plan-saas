@@ -83,6 +83,15 @@ stateDiagram-v2
 - **Errors as values for login.** Production builds redact messages thrown from server actions, so `login` returns its error instead of throwing; the end-to-end test caught the generic message users were seeing before.
 - **Accessible floor plan.** Bookable tables are keyboard-operable buttons labeled with name, capacity and availability, which also gives the end-to-end tests a stable target.
 
+## Known Limitations
+
+- **Availability is coarse.** A table is "booked" for a requested time if any reservation that day starts at or before it, and an untimed booking runs to the end of the day; `TIMED` end times are not yet used when checking availability.
+- **No push updates.** The live view refreshes after actions and navigation; a second host's changes appear on the next refresh (SSE or WebSockets would fix this).
+- **Times use the server's time zone,** so a restaurant in another zone than the server would see shifted slots.
+- **No email or SMS** confirmations; the guest only sees the on-screen confirmation.
+
+---
+
 ## Installation and Setup
 
 ### 1. Clone the repository
