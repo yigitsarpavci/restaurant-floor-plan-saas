@@ -1,4 +1,4 @@
-# Restaurant Operations & Table Management SaaS
+# Restaurant Table Management SaaS
 
 [![CI](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/yigitsarpavci/restaurant-floor-plan-saas/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-98%25%20lines%20(lib)-brightgreen)](#testing)
