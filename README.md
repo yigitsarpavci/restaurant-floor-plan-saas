@@ -38,7 +38,7 @@ Captured from a production build with the seeded `demo` restaurant.
 - **Floor-plan designer.** Tables (rectangle, circle, square, booth) are dragged and resized with `react-rnd`; positions and sizes are saved per table. Floor-plan state is held in a Zustand store while editing.
 - **Public booking.** A guest picks a date, time and party size; tables are shown as available, partly available (free until the next booking) or booked, too-small tables are disabled, and the request lands in the owner's queue as `PENDING_APPROVAL`. Inputs are validated with Zod.
 - **Live operations.** The host approves or rejects requests, seats walk-ins, merges several tables into one reservation (a many-to-many relation), clears tables, and gets alerts for no-shows and overstays.
-- **Reservation modes.** `TIMED` bookings carry an end time; `UNTIMED` ones hold the table until it is cleared.
+- **Reservation modes.** `TIMED` bookings carry an end time; `UNTIMED` ones default to an end-of-day end time and hold the table until it is cleared.
 
 ---
 
@@ -66,7 +66,7 @@ stateDiagram-v2
     PENDING_APPROVAL --> CONFIRMED: owner approves
     PENDING_APPROVAL --> [*]: owner rejects (request removed)
     CONFIRMED --> SEATED: guests arrive
-    CONFIRMED --> NO_SHOW: grace period expires
+    CONFIRMED --> NO_SHOW: host marks no-show (alert after 15 min)
     SEATED --> CLEARED: table cleared
     WALK_IN --> CLEARED: table cleared
     NO_SHOW --> [*]: table freed
@@ -106,7 +106,7 @@ npm install
 ```
 
 ### 3. Database Setup
-Copy `.env.example` to `.env` and fill it in:
+You need a running PostgreSQL (for example `docker compose up -d db`, which matches the URL below). Copy `.env.example` to `.env` and fill it in:
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/seated"
 SESSION_SECRET=""   # required in production (openssl rand -base64 32)
@@ -121,7 +121,13 @@ npx prisma db push
 npx prisma db seed
 ```
 
-### Docker (optional)
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
+
+### Docker (alternative to steps 2–4)
 ```bash
 docker compose up --build   # PostgreSQL + the production build on http://localhost:3000
 ```
@@ -131,12 +137,7 @@ A prebuilt image is published to GitHub Container Registry:
 ```bash
 docker pull ghcr.io/yigitsarpavci/restaurant-floor-plan-saas:latest
 ```
-
-### 4. Run Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
+The Docker stack does not seed the `demo` restaurant; run `npx prisma db seed` against it if you want sample data.
 
 ---
 
